@@ -1,0 +1,172 @@
+🚀 𝗗𝗮𝘆 𝟭𝟮/𝟯𝟲𝟱 — 𝗜𝗻𝘁𝗿𝗼𝗱𝘂𝗰𝘁𝗶𝗼𝗻 𝘁𝗼 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝗧𝗲𝘀𝘁𝗶𝗻𝗴 𝗶𝗻 𝗖𝗜/𝗖𝗗
+
+“Don't wait for users to discover problems. Automate your tests and find issues before your code reaches production.” 🧪
+
+𝗧𝗼𝗱𝗮𝘆 𝗜 𝗹𝗲𝗮𝗿𝗻𝗲𝗱 𝗮𝗯𝗼𝘂𝘁 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝘁𝗲𝘀𝘁𝗶𝗻𝗴 𝗶𝗻 𝗖𝗜/𝗖𝗗.
+
+Yesterday, I learned about CI/CD pipeline stages and workflow execution.
+
+Today, I explored how automated tests help verify code changes whenever a developer pushes code or opens a Pull Request.
+
+🔎 𝗧𝗵𝗲 𝗯𝗮𝘀𝗶𝗰 𝗺𝗲𝗻𝘁𝗮𝗹 𝗺𝗼𝗱𝗲𝗹
+
+Manual testing requires someone to run checks.
+
+Automated testing allows tools to execute predefined tests consistently.
+
+𝗖𝗼𝗱𝗲 → 𝗕𝘂𝗶𝗹𝗱 → 𝗧𝗲𝘀𝘁 → 𝗥𝗲𝘃𝗶𝗲𝘄 𝗥𝗲𝘀𝘂𝗹𝘁𝘀
+
+If the tests pass, the pipeline can continue.
+
+If a required test fails, the pipeline can stop and report the failure.
+
+💡 𝗧𝘆𝗽𝗲𝘀 𝗼𝗳 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝘁𝗲𝘀𝘁𝗶𝗻𝗴
+
+🔹 𝗨𝗻𝗶𝘁 𝘁𝗲𝘀𝘁𝘀 — Check individual functions or components.
+
+🔹 𝗜𝗻𝘁𝗲𝗴𝗿𝗮𝘁𝗶𝗼𝗻 𝘁𝗲𝘀𝘁𝘀 — Check whether different components work together.
+
+🔹 𝗘𝗻𝗱-𝘁𝗼-𝗲𝗻𝗱 𝘁𝗲𝘀𝘁𝘀 — Check complete user workflows.
+
+🔹 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝘁𝗲𝘀𝘁𝘀 — Help identify vulnerabilities and insecure configurations.
+
+💻 𝗔 𝘀𝗶𝗺𝗽𝗹𝗲 𝗣𝘆𝘁𝗵𝗼𝗻 𝘁𝗲𝘀𝘁
+
+Suppose I have a Python function that adds two numbers.
+
+Create a file named:
+
+app.py
+
+Add:
+
+def add(a, b):
+    return a + b
+
+Now create:
+
+test_app.py
+
+Add:
+
+from app import add
+
+def test_add():
+    assert add(2, 3) == 5
+
+This test checks whether the function returns the expected result.
+
+Run the test locally:
+
+python -m pip install pytest
+
+python -m pytest -v
+
+If the test passes, pytest reports success.
+
+If the result is incorrect, the test fails and shows useful information.
+
+⚙️ 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲 𝘁𝗵𝗲 𝘁𝗲𝘀𝘁 𝘄𝗶𝘁𝗵 𝗚𝗶𝘁𝗛𝘂𝗯 𝗔𝗰𝘁𝗶𝗼𝗻𝘀
+
+Create this workflow file:
+
+.github/workflows/tests.yml
+
+Add:
+
+name: Automated Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Run tests
+        run: python -m pytest -v
+
+Now GitHub Actions can run the tests automatically when code is pushed or a Pull Request is opened or updated.
+
+🛡️ 𝗪𝗵𝘆 𝗱𝗼𝗲𝘀 𝘁𝗵𝗶𝘀 𝗺𝗮𝘁𝘁𝗲𝗿 𝗳𝗼𝗿 𝗗𝗲𝘃𝗦𝗲𝗰𝗢𝗽𝘀?
+
+Automated testing helps teams identify problems earlier in the development process.
+
+In DevSecOps, testing can be combined with security checks such as:
+
+🔹 Static Application Security Testing (SAST)
+🔹 Software Composition Analysis (SCA)
+🔹 Secret detection
+🔹 Container image scanning
+🔹 Infrastructure-as-Code scanning
+
+Functional tests check whether software behaves as expected.
+
+Security tests help identify potential vulnerabilities.
+
+Both are important, but passing tests alone does not guarantee that an application is secure.
+
+🧪 𝗧𝗼𝗱𝗮𝘆'𝘀 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗲
+
+1️⃣ Create a small Python project.
+
+2️⃣ Write a simple function and a test.
+
+3️⃣ Run pytest locally.
+
+4️⃣ Add the GitHub Actions workflow.
+
+5️⃣ Push your changes to GitHub.
+
+6️⃣ Open the Actions tab and inspect the test results.
+
+7️⃣ Change the expected result temporarily and observe how the test fails.
+
+Then restore the correct test.
+
+The goal is not just to run a test.
+
+The goal is to understand how automated testing detects problems before deployment.
+
+🧠 𝗤𝘂𝗶𝗰𝗸 𝗺𝗲𝗺𝗼𝗿𝘆 𝘁𝗿𝗶𝗰𝗸
+
+𝗪𝗿𝗶𝘁𝗲 = Create the test
+
+𝗥𝘂𝗻 = Execute the test
+
+𝗩𝗲𝗿𝗶𝗳𝘆 = Check the result
+
+𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲 = Run it in the pipeline
+
+📌 𝗞𝗲𝘆 𝘁𝗮𝗸𝗲𝗮𝘄𝗮𝘆
+
+Automated testing makes software validation repeatable and helps catch defects earlier.
+
+Integrating tests into CI/CD creates a stronger foundation for reliable and secure software delivery.
+
+🎯 𝗠𝘆 𝘁𝗮𝘀𝗸 𝘁𝗼𝗱𝗮𝘆
+
+Create a Python function, write a test with pytest, and configure GitHub Actions to run it automatically.
+
+Observe both a successful test and a failing test.
+
+𝗙𝗶𝗻𝗱 𝘁𝗵𝗲 𝗽𝗿𝗼𝗯𝗹𝗲𝗺 𝗲𝗮𝗿𝗹𝘆. 𝗙𝗶𝘅 𝗶𝘁 𝗯𝗲𝗳𝗼𝗿𝗲 𝗱𝗲𝗽𝗹𝗼𝘆𝗺𝗲𝗻𝘁.
+
+🚀 Day 12 complete.
+
+Tomorrow → Introduction to Jenkins and CI/CD Automation.
+
+#DevOps #DevSecOps #CICD #AutomatedTesting #GitHubActions #Python #Pytest #SoftwareTesting #LearningInPublic
