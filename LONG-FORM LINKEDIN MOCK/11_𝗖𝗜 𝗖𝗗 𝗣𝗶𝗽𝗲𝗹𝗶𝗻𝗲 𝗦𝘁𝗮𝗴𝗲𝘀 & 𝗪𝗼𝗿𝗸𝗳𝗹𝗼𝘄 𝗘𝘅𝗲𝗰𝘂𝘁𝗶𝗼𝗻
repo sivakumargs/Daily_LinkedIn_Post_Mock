@@ -1,0 +1,144 @@
+🚀 𝗗𝗮𝘆 𝟭𝟭/𝟯𝟲𝟱 — 𝗖𝗜/𝗖𝗗 𝗣𝗶𝗽𝗲𝗹𝗶𝗻𝗲 𝗦𝘁𝗮𝗴𝗲𝘀 & 𝗪𝗼𝗿𝗸𝗳𝗹𝗼𝘄 𝗘𝘅𝗲𝗰𝘂𝘁𝗶𝗼𝗻
+
+“Automation is not just about running commands. It is about connecting every step into a reliable and repeatable process.” ⚙️
+
+𝗧𝗼𝗱𝗮𝘆 𝗜 𝗹𝗲𝗮𝗿𝗻𝗲𝗱 𝗮𝗯𝗼𝘂𝘁 𝗖𝗜/𝗖𝗗 𝗽𝗶𝗽𝗲𝗹𝗶𝗻𝗲 𝘀𝘁𝗮𝗴𝗲𝘀.
+
+Yesterday, I learned the basics of CI/CD pipelines. Today, I explored how pipeline stages and jobs work together to automate software delivery.
+
+🔎 𝗧𝗵𝗲 𝗯𝗮𝘀𝗶𝗰 𝗺𝗲𝗻𝘁𝗮𝗹 𝗺𝗼𝗱𝗲𝗹
+
+A CI/CD pipeline is a sequence of automated steps that help build, test, validate, and deliver software.
+
+A typical pipeline can include:
+
+𝗖𝗼𝗱𝗲 → 𝗕𝘂𝗶𝗹𝗱 → 𝗧𝗲𝘀𝘁 → 𝗦𝗲𝗰𝘂𝗿𝗶𝘁𝘆 𝗦𝗰𝗮𝗻 → 𝗗𝗲𝗽𝗹𝗼𝘆
+
+𝗦𝘁𝗮𝗴𝗲 = A logical phase of the pipeline.
+
+𝗝𝗼𝗯 = A unit of work executed by a runner.
+
+𝗦𝘁𝗲𝗽 = An individual action or command within a job.
+
+𝗥𝘂𝗻𝗻𝗲𝗿 = The machine or environment that executes a job.
+
+💻 𝗨𝗻𝗱𝗲𝗿𝘀𝘁𝗮𝗻𝗱𝗶𝗻𝗴 𝗮 𝗚𝗶𝘁𝗛𝘂𝗯 𝗔𝗰𝘁𝗶𝗼𝗻𝘀 𝘄𝗼𝗿𝗸𝗳𝗹𝗼𝘄
+
+GitHub Actions workflows are defined using YAML files inside:
+
+.github/workflows/
+
+For example:
+
+.github/workflows/ci.yml
+
+A simple workflow:
+
+name: DevSecOps CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check execution
+        run: echo "Pipeline is running successfully!"
+
+𝗪𝗵𝗮𝘁 𝗱𝗼𝗲𝘀 𝘁𝗵𝗶𝘀 𝗱𝗼?
+
+🔹 𝗻𝗮𝗺𝗲 → Defines the workflow name.
+
+🔹 𝗼𝗻 → Specifies the events that trigger the workflow.
+
+🔹 𝗷𝗼𝗯𝘀 → Defines the work to execute.
+
+🔹 𝗿𝘂𝗻𝘀-𝗼𝗻 → Specifies the runner environment.
+
+🔹 𝘀𝘁𝗲𝗽𝘀 → Lists the actions and commands executed by the job.
+
+When a push or Pull Request triggers the workflow, GitHub Actions runs the job and reports its status.
+
+🛡️ 𝗪𝗵𝘆 𝗱𝗼𝗲𝘀 𝘁𝗵𝗶𝘀 𝗺𝗮𝘁𝘁𝗲𝗿 𝗳𝗼𝗿 𝗗𝗲𝘃𝗦𝗲𝗰𝗢𝗽𝘀?
+
+A pipeline should do more than confirm that code can run.
+
+It should help identify problems before software reaches production.
+
+DevSecOps pipelines can include:
+
+🔹 Automated unit and integration tests
+🔹 Static Application Security Testing (SAST)
+🔹 Software Composition Analysis (SCA)
+🔹 Secret detection
+🔹 Container image scanning
+🔹 Infrastructure-as-Code security checks
+🔹 Deployment validation
+
+If a required security check fails, the pipeline can be configured to prevent deployment.
+
+This makes security part of the development workflow instead of leaving it until the end.
+
+🧪 𝗧𝗼𝗱𝗮𝘆'𝘀 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗲
+
+I created a test GitHub repository.
+
+Then I created:
+
+.github/workflows/ci.yml
+
+I added the basic workflow, committed the file, and pushed it to GitHub.
+
+git status
+
+git add .github/workflows/ci.yml
+
+git commit -m "Add basic CI workflow"
+
+git push origin main
+
+Next, I opened the Actions tab and checked:
+
+🔹 Whether the workflow was triggered
+🔹 Whether the job started
+🔹 Which steps executed
+🔹 Whether the job succeeded or failed
+🔹 Where the execution logs appeared
+
+The goal was not just to write a YAML file.
+
+The goal was to understand how a workflow executes and how to investigate its results.
+
+🧠 𝗤𝘂𝗶𝗰𝗸 𝗺𝗲𝗺𝗼𝗿𝘆 𝘁𝗿𝗶𝗰𝗸
+
+𝗦𝘁𝗮𝗴𝗲 = Phase
+
+𝗝𝗼𝗯 = Work
+
+𝗦𝘁𝗲𝗽 = Action
+
+𝗥𝘂𝗻𝗻𝗲𝗿 = Execution environment
+
+📌 𝗞𝗲𝘆 𝘁𝗮𝗸𝗲𝗮𝘄𝗮𝘆
+
+A CI/CD pipeline connects individual tasks into an automated workflow.
+
+Understanding stages, jobs, steps, and runners is essential before adding advanced testing and security automation.
+
+🎯 𝗠𝘆 𝘁𝗮𝘀𝗸 𝘁𝗼𝗱𝗮𝘆
+
+Create a basic GitHub Actions workflow, trigger it with a push, inspect the execution logs, and understand why each step succeeds or fails.
+
+𝗗𝗼𝗻'𝘁 𝗷𝘂𝘀𝘁 𝗿𝘂𝗻 𝘁𝗵𝗲 𝗽𝗶𝗽𝗲𝗹𝗶𝗻𝗲. 𝗟𝗲𝗮𝗿𝗻 𝗵𝗼𝘄 𝗶𝘁 𝘄𝗼𝗿𝗸𝘀.
+
+🚀 Day 11 complete.
+
+Tomorrow → Introduction to Automated Testing in CI/CD.
+
+#DevOps #DevSecOps #CICD #GitHubActions #PipelineAutomation #YAML #CyberSecurity #LearningInPublic
