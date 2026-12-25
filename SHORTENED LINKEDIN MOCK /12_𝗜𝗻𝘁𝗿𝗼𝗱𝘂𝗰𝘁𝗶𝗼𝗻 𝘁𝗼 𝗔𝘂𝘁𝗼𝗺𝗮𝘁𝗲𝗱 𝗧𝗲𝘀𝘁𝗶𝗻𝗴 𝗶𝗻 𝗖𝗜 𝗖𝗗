@@ -1,0 +1,84 @@
+🚀 𝗗𝗮𝘆 𝟭𝟮/𝟯𝟲𝟱 — 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝗧𝗲𝘀𝘁𝗶𝗻𝗴 𝗶𝗻 𝗖𝗜/𝗖𝗗
+
+“Don't wait for users to discover problems. Automate your tests and find issues before deployment.” 🧪
+
+𝗧𝗼𝗱𝗮𝘆 𝗜 𝗹𝗲𝗮𝗿𝗻𝗲𝗱 𝗮𝗯𝗼𝘂𝘁 𝗮𝘂𝘁𝗼𝗺𝗮𝘁𝗲𝗱 𝘁𝗲𝘀𝘁𝗶𝗻𝗴.
+
+Yesterday, I learned about CI/CD pipeline stages. Today, I explored how automated tests help detect problems whenever code changes.
+
+🔎 𝗧𝗵𝗲 𝗯𝗮𝘀𝗶𝗰 𝗺𝗲𝗻𝘁𝗮𝗹 𝗺𝗼𝗱𝗲𝗹
+
+𝗖𝗼𝗱𝗲 → 𝗕𝘂𝗶𝗹𝗱 → 𝗧𝗲𝘀𝘁 → 𝗥𝗲𝘃𝗶𝗲𝘄 𝗥𝗲𝘀𝘂𝗹𝘁𝘀
+
+🔹 Unit tests check individual components.
+🔹 Integration tests check components working together.
+🔹 End-to-end tests check complete workflows.
+🔹 Security tests help identify vulnerabilities.
+
+💻 𝗔 𝘀𝗶𝗺𝗽𝗹𝗲 𝗣𝘆𝘁𝗵𝗼𝗻 𝘁𝗲𝘀𝘁
+
+Create app.py:
+
+def add(a, b):
+    return a + b
+
+Create test_app.py:
+
+from app import add
+
+def test_add():
+    assert add(2, 3) == 5
+
+Install pytest and run the test:
+
+python -m pip install pytest
+python -m pytest -v
+
+If the result matches the expected value, the test passes. Otherwise, it fails.
+
+⚙️ 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲 𝗶𝘁 𝘄𝗶𝘁𝗵 𝗚𝗶𝘁𝗛𝘂𝗯 𝗔𝗰𝘁𝗶𝗼𝗻𝘀
+
+Create:
+
+.github/workflows/tests.yml
+
+Configure a workflow to check out the code, set up Python, install pytest, and run:
+
+python -m pytest -v
+
+Use push and pull_request triggers to run tests automatically.
+
+🛡️ 𝗪𝗵𝘆 𝗱𝗼𝗲𝘀 𝘁𝗵𝗶𝘀 𝗺𝗮𝘁𝘁𝗲𝗿 𝗳𝗼𝗿 𝗗𝗲𝘃𝗦𝗲𝗰𝗢𝗽𝘀?
+
+Automated testing catches defects earlier and makes validation repeatable.
+
+DevSecOps pipelines can also include code analysis, dependency scanning, secret detection, and container security checks.
+
+Passing functional tests does not guarantee that software is secure. Security checks are important too.
+
+🧪 𝗧𝗼𝗱𝗮𝘆'𝘀 𝗽𝗿𝗮𝗰𝘁𝗶𝗰𝗲
+
+1️⃣ Create a Python function.
+2️⃣ Write a test using pytest.
+3️⃣ Run it locally.
+4️⃣ Add a GitHub Actions workflow.
+5️⃣ Push your code and inspect the Actions results.
+6️⃣ Make a test fail temporarily and observe the result.
+
+🧠 𝗤𝘂𝗶𝗰𝗸 𝗺𝗲𝗺𝗼𝗿𝘆 𝘁𝗿𝗶𝗰𝗸
+
+𝗪𝗿𝗶𝘁𝗲 → 𝗥𝘂𝗻 → 𝗩𝗲𝗿𝗶𝗳𝘆 → 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗲
+
+📌 𝗞𝗲𝘆 𝘁𝗮𝗸𝗲𝗮𝘄𝗮𝘆
+
+Automated tests help identify defects before deployment and improve software reliability.
+
+🎯 𝗠𝘆 𝘁𝗮𝘀𝗸 𝘁𝗼𝗱𝗮𝘆
+
+Run a successful test and a failing test, then automate both through GitHub Actions.
+
+🚀 Day 12 complete.
+
+Tomorrow → Introduction to Jenkins and CI/CD Automation.
+
+#DevOps #DevSecOps #CICD #AutomatedTesting #GitHubActions #Python #Pytest #LearningInPublic
